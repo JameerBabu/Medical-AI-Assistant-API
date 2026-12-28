@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  security:
+    user:
+      name: ${APP_USER:doctor}
+      password: ${APP_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+llm:
+  max-tokens: 4000
+  providers:
+    claude:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${CLAUDE_MODEL:claude-sonnet-5-5}
+      url: https://api.anthropic.com/v1/messages
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-6.2-sol}
+      url: https://api.openai.com/v1/chat/completions
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+      url: https://generativelanguage.googleapis.com/v1beta/models
+    # Any OpenAI-compatible server (e.g. Ollama running on your own machine)
+    local:
+      api-key: ${LOCAL_API_KEY:ollama}
+      model: ${LOCAL_MODEL:}
+      url: ${LOCAL_URL:http://localhost:11434/v1/chat/completions}
